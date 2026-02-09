@@ -1,0 +1,47 @@
+# Apache Beam Twister2 Batch Execution - Pipeline Configuration
+# This file configures the Twister2 runner for batch pipeline execution.
+
+runner:
+  # Runner class to use for pipeline execution
+  type: "Twister2Runner"
+
+  # Number of parallel workers
+  parallelism: 1
+
+  # Worker resource allocation
+  worker_cpus: 2
+  ram_megabytes: 2048
+
+cluster:
+  # Cluster type: standalone, nomad, kubernetes, mesos, slurm
+  type: "standalone"
+
+  # Path to Twister2 installation (leave empty for local mode)
+  twister2_home: ""
+
+  # Job packaging type: java_zip or jar
+  job_type: "java_zip"
+
+pipeline:
+  # Job name for the pipeline execution
+  job_name: "beam-twister2-batch-job"
+
+  # Network buffer size for inter-process communication
+  network_buffer_size: 32000
+
+  # Shuffle batch size for GroupByKey operations
+  shuffle_batch_size: 100
+
+transforms:
+  # Enable SplittableDoFn overrides
+  splittable_dofn_overrides: true
+
+  # Supported batch transforms and their translators
+  supported:
+    - impulse
+    - read_source
+    - par_do
+    - group_by_key
+    - flatten
+    - create_view
+    - assign_windows
